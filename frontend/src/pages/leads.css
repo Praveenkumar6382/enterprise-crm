@@ -1,0 +1,78 @@
+/* Page title */
+.lead-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000; /* Dark slate */
+  letter-spacing: 0.3px;
+}
+
+/* KPI cards */
+.lead-kpi-card {
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lead-kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.lead-kpi-card h5 {
+  font-size: 16px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.lead-kpi-card h2 {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Search box */
+.lead-search input {
+  height: 48px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+
+/* Table styles */
+.lead-table th {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.lead-table td {
+  vertical-align: middle;
+  font-size: 15px;
+}
+
+/* Status dropdown */
+.lead-table select {
+  min-width: 130px;
+  border-radius: 8px;
+}
+
+/* Action buttons */
+.btn-warning,
+.btn-danger {
+  border-radius: 8px;
+}
+
+.btn-warning svg,
+.btn-danger svg {
+  margin-bottom: 2px;
+}
+
+/* Card container */
+.lead-card {
+  border-radius: 16px;
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+  .lead-title {
+    font-size: 22px;
+    text-align: center;
+  }
+}

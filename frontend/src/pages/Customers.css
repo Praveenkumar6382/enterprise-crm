@@ -1,0 +1,77 @@
+.customers-container {
+  padding: 20px;
+  background: #eeeff1;
+  min-height: 100vh;
+}
+
+.title {
+  margin-bottom: 15px;
+  font-size: 22px;
+  color: black;
+}
+
+.table-wrapper {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.customers-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.customers-table th {
+  background: #f0f2f5;
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.customers-table td {
+  padding: 12px;
+  border-top: 1px solid #eee;
+}
+
+.customers-table tr:hover {
+  background: #f9fafc;
+}
+
+/* Stage badges */
+.badge {
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.lead {
+  background: #e5d7f9;
+  color: #6319d2;
+}
+
+
+
+
+.badge.contacted {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.badge.proposal {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.badge.won {
+  background: #e8f5e9;
+  color: #3ddc45;
+
+
+}
+
+.badge.lost {
+  background: #fcd0d6;
+  color: #b80f23;
+}
