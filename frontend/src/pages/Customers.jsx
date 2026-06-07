@@ -4,15 +4,28 @@ import "./Customers.css";
 
 function Customers() {
   const [customers, setCustomers] = useState([]);
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
-    axios
-      .get("http://localhost:5000/api/customers", {
-        headers: { Authorization: localStorage.getItem("token") },
-      })
-      .then((res) => setCustomers(res.data))
-      .catch(console.log);
-  }, []);
+    const fetchCustomers = async () => {
+      try {
+        const res = await axios.get(
+          "http://localhost:5000/api/customers",
+          {
+            headers: {
+               Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        setCustomers(res.data || []);
+      } catch (error) {
+        console.error("Failed to load customers:", error);
+      }
+    };
+
+    fetchCustomers();
+  }, [token]);
 
   return (
     <div className="customers-container">
@@ -30,18 +43,26 @@ function Customers() {
           </thead>
 
           <tbody>
-            {customers.map((customer) => (
-              <tr key={customer._id}>
-                <td>{customer.name}</td>
-                <td>{customer.email}</td>
-                <td>{customer.phone}</td>
-                <td>
-                  <span className={`badge ${customer.stage.toLowerCase()}`}>
-                    {customer.stage}
-                  </span>
+            {customers.length === 0 ? (
+              <tr>
+                <td colSpan="4" className="empty-state">
+                  No customers found
                 </td>
               </tr>
-            ))}
+            ) : (
+              customers.map(({ _id, name, email, phone, stage }) => (
+                <tr key={_id}>
+                  <td>{name}</td>
+                  <td>{email}</td>
+                  <td>{phone}</td>
+                  <td>
+                    <span className={`badge ${stage?.toLowerCase()}`}>
+                      {stage}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>

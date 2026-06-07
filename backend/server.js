@@ -5,6 +5,8 @@ const dotenv = require("dotenv");
 const { graphqlHTTP } = require("express-graphql");
 const schema = require("./server/graphql/schema");
 const root = require("./server/graphql/resolvers");
+const billingRoutes = require("./routes/billingRoutes");
+
 
 const connectDB = require("./config/db");
 
@@ -30,7 +32,9 @@ app.use("/api/dashboard", require("./routes/dashboardRoutes"));
 app.use("/api/test", require("./routes/emailTestRoutes"));
 app.use("/api/notifications", require("./routes/notificationRoutes"));
 app.use("/api/activities", require("./routes/activityRoutes"));
+app.use("/api/users", require("./routes/userRoutes"));
 app.use("/api/reports", require("./routes/reportRoutes"));
+app.use("/api/billing",billingRoutes);
 /* =======================
         GRAPHQL
 ======================= */

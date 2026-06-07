@@ -15,7 +15,7 @@ const customerSchema = new mongoose.Schema(
     stage: {
       type: String,
       enum: ["Lead", "Contacted", "Proposal", "Won", "Lost"],
-      default: "Lead",
+      default: "Won",
     },
 
     tenantId: String,

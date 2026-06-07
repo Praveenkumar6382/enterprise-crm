@@ -4,10 +4,7 @@ exports.authorize = (...allowedRoles) => {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
-    const userRole = req.user.role?.toLowerCase();
-    const roles = allowedRoles.map(r => r.toLowerCase());
-
-    if (!roles.includes(userRole)) {
+    if (!allowedRoles.includes(req.user.role)) {
       return res.status(403).json({ message: "Access Denied" });
     }
 

@@ -2,8 +2,7 @@
 .lead-title {
   font-size: 28px;
   font-weight: 700;
-  color: #000000; /* Dark slate */
-  letter-spacing: 0.3px;
+  color: #000;
 }
 
 /* KPI cards */
@@ -35,16 +34,15 @@
   border-radius: 10px;
 }
 
-/* Table styles */
+/* Table */
 .lead-table th {
   font-size: 14px;
-  letter-spacing: 0.5px;
   text-transform: uppercase;
 }
 
 .lead-table td {
-  vertical-align: middle;
   font-size: 15px;
+  vertical-align: middle;
 }
 
 /* Status dropdown */
@@ -53,23 +51,18 @@
   border-radius: 8px;
 }
 
-/* Action buttons */
+/* Buttons */
 .btn-warning,
 .btn-danger {
   border-radius: 8px;
 }
 
-.btn-warning svg,
-.btn-danger svg {
-  margin-bottom: 2px;
-}
-
-/* Card container */
+/* Card */
 .lead-card {
   border-radius: 16px;
 }
 
-/* Responsive fixes */
+/* Responsive */
 @media (max-width: 768px) {
   .lead-title {
     font-size: 22px;

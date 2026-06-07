@@ -16,7 +16,7 @@ const {
 router.post(
   "/",
   auth,
-  authorize("admin", "manager", "sales"),
+  authorize("Admin", "Manager", "Sales"),
   addLead
 );
 
@@ -24,7 +24,7 @@ router.post(
 router.get(
   "/",
   auth,
-  authorize("admin", "manager", "sales"),
+  authorize("Admin", "Manager", "Sales"),
   getLeads
 );
 
@@ -32,7 +32,7 @@ router.get(
 router.get(
   "/:id",
   auth,
-  authorize("admin", "manager", "sales"),
+  authorize("Admin", "Manager", "Sales"),
   getLead
 );
 
@@ -40,7 +40,7 @@ router.get(
 router.put(
   "/:id",
   auth,
-  authorize("admin", "manager", "sales"),
+  authorize("Admin", "Manager", "Sales"),
   updateLead
 );
 
@@ -48,7 +48,7 @@ router.put(
 router.delete(
   "/:id",
   auth,
-  authorize("admin", "manager"),
+  authorize("Admin", "Manager"),
   deleteLead
 );
 

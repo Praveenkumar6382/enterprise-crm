@@ -4,6 +4,7 @@
     "bootstrap": "^5.3.8",
     "bullmq": "^5.78.0",
     "crypto": "^1.0.1",
+    "dotenv": "^17.4.2",
     "ioredis": "^5.11.0",
     "jsonwebtoken": "^9.0.3",
     "razorpay": "^2.9.6",

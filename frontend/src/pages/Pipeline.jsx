@@ -11,6 +11,7 @@ import "./Pipeline.css";
 
 function Pipeline() {
   const [customers, setCustomers] = useState([]);
+  const token = localStorage.getItem("token");
 
   const stages = [
     { name: "Lead", icon: <FaUser />, color: "lead" },
@@ -30,27 +31,33 @@ function Pipeline() {
         "http://localhost:5000/api/customers",
         {
           headers: {
-            Authorization: localStorage.getItem("token"),
+            Authorization: `Bearer ${token}`,
           },
         }
       );
-      setCustomers(res.data);
+
+      setCustomers(res.data || []);
     } catch (err) {
-      console.log(err);
+      console.error("Pipeline fetch error:", err);
     }
   };
 
   const updateStage = async (id, stage) => {
-    await axios.put(
-      `http://localhost:5000/api/customers/${id}`,
-      { stage },
-      {
-        headers: {
-          Authorization: localStorage.getItem("token"),
-        },
-      }
-    );
-    fetchCustomers();
+    try {
+      await axios.put(
+        `http://localhost:5000/api/customers/${id}`,
+        { stage },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      fetchCustomers();
+    } catch (err) {
+      console.error("Stage update failed:", err);
+    }
   };
 
   return (
@@ -67,20 +74,30 @@ function Pipeline() {
 
             <div className="column-body">
               {customers
-                .filter((c) => c.stage === stage.name)
+                .filter((customer) => customer.stage === stage.name)
                 .map((customer) => (
-                  <div key={customer._id} className="customer-card">
-                    <strong>{customer.name}</strong>
+                  <div
+                    key={customer._id}
+                    className="customer-card"
+                  >
+                    <h4>{customer.name}</h4>
+
                     <p>{customer.email}</p>
 
                     <select
                       value={customer.stage}
                       onChange={(e) =>
-                        updateStage(customer._id, e.target.value)
+                        updateStage(
+                          customer._id,
+                          e.target.value
+                        )
                       }
                     >
                       {stages.map((s) => (
-                        <option key={s.name} value={s.name}>
+                        <option
+                          key={s.name}
+                          value={s.name}
+                        >
                           {s.name}
                         </option>
                       ))}

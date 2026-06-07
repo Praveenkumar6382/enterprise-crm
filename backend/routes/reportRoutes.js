@@ -8,6 +8,6 @@ const { getReports } = require("../controllers/reportController");
 router.get(
   "/",
   auth,
-  authorize("admin", " manager"), getReports);
+  authorize("Admin", " Manager"), getReports);
 
 module.exports = router;

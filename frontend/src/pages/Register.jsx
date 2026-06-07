@@ -41,7 +41,7 @@ function Register() {
       setName("");
       setEmail("");
       setPassword("");
-      setRole("Admin");
+      setRole("admin");
 
     } catch (error) {
       console.log(error);
@@ -144,9 +144,9 @@ function Register() {
               value={role}
               onChange={(e) => setRole(e.target.value)}
             >
-              <option value="Admin">Admin</option>
-              <option value="Manager">Manager</option>
-              <option value="Sales">Sales</option>
+              <option value="admin">Admin</option>
+              <option value="manager">Manager</option>
+              <option value="sales">Sales</option>
             </select>
           </div>
 

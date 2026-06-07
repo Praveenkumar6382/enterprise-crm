@@ -7,11 +7,12 @@
 .title {
   margin-bottom: 15px;
   font-size: 22px;
-  color: black;
+  font-weight: 600;
+  color: #000;
 }
 
 .table-wrapper {
-  background: white;
+  background: #fff;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
@@ -24,35 +25,45 @@
 
 .customers-table th {
   background: #f0f2f5;
-  text-align: left;
   padding: 12px;
+  text-align: left;
   font-weight: 600;
+  color: #333;
 }
 
 .customers-table td {
   padding: 12px;
   border-top: 1px solid #eee;
+  color: #444;
 }
 
 .customers-table tr:hover {
   background: #f9fafc;
 }
 
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
 /* Stage badges */
 .badge {
-  padding: 5px 10px;
+  display: inline-block;
+  padding: 5px 12px;
   border-radius: 12px;
   font-size: 12px;
   font-weight: 600;
+  text-transform: capitalize;
 }
 
+/* Stage colors */
 .badge.lead {
   background: #e5d7f9;
   color: #6319d2;
 }
-
-
-
 
 .badge.contacted {
   background: #e3f2fd;
@@ -66,9 +77,7 @@
 
 .badge.won {
   background: #e8f5e9;
-  color: #3ddc45;
-
-
+  color: #2e7d32;
 }
 
 .badge.lost {

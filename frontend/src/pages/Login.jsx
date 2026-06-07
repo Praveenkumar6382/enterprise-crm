@@ -22,34 +22,23 @@ function Login() {
     e.preventDefault();
 
     try {
-      const response = await axios.post(
+      const res = await axios.post(
         "http://localhost:5000/api/auth/login",
-        {
-          tenantId,
-          email,
-          password,
-        }
+        { tenantId, email, password }
       );
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("user",JSON.stringify(response.data.user));
-      console.log(response.data);
-      console.log(response.data.token);
-      alert("Login Successful");
-      navigate("/dashboard");
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
 
+      alert("Login Successful ✅");
+      navigate("/dashboard");
     } catch (error) {
-      console.log(error);
-      alert(error?.response?.data?.message ||
-        "Login Failed");
+      alert(error?.response?.data?.message || "Login Failed ❌");
     }
   };
 
   return (
-    <div
-      className="container d-flex justify-content-center align-items-center"
-      style={{ minHeight: "100vh" }}
-    >
+    <div className="container d-flex justify-content-center align-items-center" style={{ minHeight: "100vh" }}>
       <div className="card shadow-lg p-4" style={{ width: "450px" }}>
         <h2 className="text-center text-primary mb-4">
           <FaSignInAlt className="me-2" />
@@ -65,7 +54,6 @@ function Login() {
             <input
               type="text"
               className="form-control"
-              placeholder="Enter Tenant ID"
               value={tenantId}
               onChange={(e) => setTenantId(e.target.value)}
               required
@@ -80,7 +68,6 @@ function Login() {
             <input
               type="email"
               className="form-control"
-              placeholder="Enter Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -97,7 +84,6 @@ function Login() {
               <input
                 type={showPassword ? "text" : "password"}
                 className="form-control"
-                placeholder="Enter Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required

@@ -1,13 +1,13 @@
 const authorize = (...roles) => {
   return (req, res, next) => {
-    if (!req.role) {
+    if (!req.user || !req.user.role) {
       return res.status(403).json({
         success: false,
-        message: "Role not found",
+        message: "Unauthorized",
       });
     }
 
-    if (!roles.includes(req.role)) {
+    if (!roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
         message: "Access Denied",

@@ -2,21 +2,15 @@ const express = require("express");
 const router = express.Router();
 
 const auth = require("../middleware/authMiddleware");
-const { authorize } = require("../middleware/roleMiddleware");
+const authorize = require("../middleware/authorize");
+const userController = require("../controllers/userController");
 
-const User = require("../models/User");
+// Admin only
+router.use(auth);
+router.use(authorize("Admin"));
 
-router.get(
-  "/users",
-  auth,
-  authorize("admin"),
-  async (req, res) => {
-    const users = await User.find({
-      tenantId: req.user.tenantId,
-    });
-
-    res.json(users);
-  }
-);
+router.get("/", userController.getUsers);
+router.post("/", userController.createUser);
+router.patch("/:id/status", userController.updateStatus);
 
 module.exports = router;

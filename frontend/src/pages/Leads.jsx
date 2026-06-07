@@ -20,17 +20,12 @@ function Leads() {
 
   const fetchLeads = async () => {
     try {
-      const res = await axios.get(
-        "http://localhost:5000/api/leads",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const res = await axios.get("http://localhost:5000/api/leads", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       setLeads(res.data.leads || res.data);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -39,15 +34,11 @@ function Leads() {
       await axios.put(
         `http://localhost:5000/api/leads/${id}`,
         { status },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+        { headers: { Authorization: `Bearer ${token}` } }
       );
       fetchLeads();
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -55,17 +46,12 @@ function Leads() {
     if (!window.confirm("Are you sure you want to delete?")) return;
 
     try {
-      await axios.delete(
-        `http://localhost:5000/api/leads/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await axios.delete(`http://localhost:5000/api/leads/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       fetchLeads();
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   };
 
@@ -81,15 +67,10 @@ function Leads() {
 
   return (
     <div className="container mt-4">
+      <h2 className="mb-4 lead-title">Lead Management</h2>
 
-      {/* Title */}
-      <h2 className="mb-4 lead-title">
-        Lead Management
-      </h2>
-
-      {/* KPI Cards */}
+      {/* KPI CARDS */}
       <div className="row mb-4">
-
         <div className="col-md-4">
           <div className="card bg-primary text-white shadow lead-kpi-card">
             <div className="card-body text-center">
@@ -105,9 +86,7 @@ function Leads() {
             <div className="card-body text-center">
               <FaCheckCircle size={30} />
               <h5>Won Leads</h5>
-              <h2>
-                {leads.filter((l) => l.status === "Won").length}
-              </h2>
+              <h2>{leads.filter((l) => l.status === "Won").length}</h2>
             </div>
           </div>
         </div>
@@ -117,19 +96,16 @@ function Leads() {
             <div className="card-body text-center">
               <FaPhoneAlt size={30} />
               <h5>Contacted</h5>
-              <h2>
-                {leads.filter((l) => l.status === "Contacted").length}
-              </h2>
+              <h2>{leads.filter((l) => l.status === "Contacted").length}</h2>
             </div>
           </div>
         </div>
-
       </div>
 
-      {/* Add Lead Form */}
+      {/* ADD LEAD */}
       <LeadForm fetchLeads={fetchLeads} />
 
-      {/* Search */}
+      {/* SEARCH */}
       <div className="card shadow border-0 mb-4 lead-search">
         <div className="card-body">
           <input
@@ -142,10 +118,9 @@ function Leads() {
         </div>
       </div>
 
-      {/* Table */}
+      {/* TABLE */}
       <div className="card shadow border-0 lead-card">
         <div className="card-body">
-
           <h4 className="mb-3">Lead List</h4>
 
           <div className="table-responsive">
@@ -166,7 +141,6 @@ function Leads() {
                     <td>{lead.name}</td>
                     <td>{lead.email}</td>
                     <td>{lead.phone}</td>
-
                     <td>
                       <select
                         className="form-select"
@@ -181,13 +155,13 @@ function Leads() {
                         <option value="Lost">Lost</option>
                       </select>
                     </td>
-
                     <td>
-                      <button className="btn btn-warning btn-sm me-2"
-                      onClick={() => setEditingLead(lead)}
+                      <button
+                        className="btn btn-warning btn-sm me-2"
+                        onClick={() => setEditingLead(lead)}
                       >
                         <FaEdit />
-                        </button>
+                      </button>
                       <button
                         className="btn btn-danger btn-sm"
                         onClick={() => deleteLead(lead._id)}
@@ -198,13 +172,10 @@ function Leads() {
                   </tr>
                 ))}
               </tbody>
-
             </table>
           </div>
-
         </div>
       </div>
-
     </div>
   );
 }
